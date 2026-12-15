@@ -226,6 +226,29 @@ footer{border-top:0}
  .card.sci .disp .res{font-size:54px;min-height:70px}
  #keysM button.n{font-size:26px}
 }
+/* bilimsel hesap makinesi dizilimi (telefon) */
+@media(max-width:780px){
+ .card.sci:not(.fx) #keysM{display:flex;flex-direction:column;gap:6px}
+ #keysM .kf{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(38px,10.6vw,48px);gap:4px}
+ #keysM .kn{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(44px,12.4vw,58px);gap:4px}
+ #keysM button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;padding:0}
+ #keysM .s{font-size:9.5px;font-weight:700;color:var(--acc);min-height:10px;letter-spacing:.01em}
+ #keysM .kf .m{font-size:15px}
+ #keysM .kn .m{font-size:21px}
+ #keysM .kn button.n .m{font-size:25px;font-weight:600}
+ #keysM button.eq .m{font-size:26px}
+ #keysM .kn button.x10 .m{font-size:19px}
+ #keysM button.eq .s{color:var(--accink);opacity:.8}
+ #keysM button.del{background:color-mix(in srgb,var(--acc) 82%,#000 0%);color:var(--accink);border-color:transparent}
+ #keysM button.del .m{font-size:18px;font-weight:700}
+ #keysM button.shf{background:var(--keyop);color:var(--acc);font-weight:800}
+ #keysM button.shf .m{font-size:13px}
+ #keysM button.shf.on{background:var(--acc);color:var(--accink)}
+ #keysM.sh .m{opacity:.4}
+ #keysM.sh .s{font-size:12px;color:var(--ink)}
+ #keysM.sh button.shf .m{opacity:1}
+ .card.sci .disp .res{font-size:46px;min-height:58px}
+}
 /* ===== İnşaat: premium araç ekranı ===== */
 #eng.home .sub,#eng.home .pane,#eng.home #engBar{display:none!important}
 #eng:not(.home) #engHome{display:none}
@@ -348,7 +371,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about"><b>Sürüm 1.3.0</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.3.1</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
@@ -1625,12 +1648,48 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
 /* ================= MOBİL TUŞ TAKIMI ================= */
 (function(){
  const card=document.querySelector('.card.sci'),km=$('keysM'),fx=$('fxT');
- const MK=[['(','(','op'],[')',')','op'],['%','%','op'],['DEL','#del','ac'],['AC','#ac','ac'],
-  ['7','7','n'],['8','8','n'],['9','9','n'],['÷','÷','op'],['π','π','op'],
-  ['4','4','n'],['5','5','n'],['6','6','n'],['×','×','op'],['xʸ','^','op'],
-  ['1','1','n'],['2','2','n'],['3','3','n'],['−','−','op'],['√','√(','op'],
-  ['0','0','n'],['.','.','n'],['Ans','Ans','op'],['+','+','op'],['=','#exe','eq']];
- MK.forEach(([l,k,c])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.className=c;b.onclick=()=>keyPress(k);km.appendChild(b)});
+ // Bilimsel hesap makinesi dizilimi: üstte 6 sütun fonksiyon, altta 5 sütun rakam bloğu. [etiket, işlem, sınıf, SHIFT etiketi, SHIFT işlemi]
+ const KF=[
+  ['SHIFT','#shift','shf'],['OPTN','#optn','op','',''],['SOLVE','#solve','op'],['∫dx','#int','op','d/dx','#int'],['x','x','op','A','A'],['e','e','op','i','i'],
+  ['a⁄b','/','',''],['√▭','√(','','∛','∛('],['x²','^2','','x³','^3'],['xʸ','^','','ʸ√x','nthRoot('],['logₐb','logab(','','10ˣ','10^('],['ln','ln(','','eˣ','e^('],
+  ['(−)','-','','log','log10('],['°′″','#dms','','n!','!'],['x⁻¹','^(-1)','','|x|','abs('],['sin','sin(','','sin⁻¹','asin('],['cos','cos(','','cos⁻¹','acos('],['tan','tan(','','tan⁻¹','atan('],
+  ['STO','#sto','op','RCL','#rcl'],['ENG','#eng','op','∠','polar('],['(','(','op','Abs','abs('],[')',')','op',',',','],['S⇔D','#sd','op'],['M+','#mplus','op','M−','#mminus']];
+ const KN=[
+  ['7','7','n','CONST','#const'],['8','8','n','CONV','#conv'],['9','9','n','RESET','#reset'],['DEL','#del','del'],['AC','#ac','del'],
+  ['4','4','n'],['5','5','n'],['6','6','n'],['×','×','op','nPr','#npr'],['÷','÷','op','nCr','#ncr'],
+  ['1','1','n'],['2','2','n'],['3','3','n'],['+','+','op','Pol','Pol('],['−','−','op','Rec','Rec('],
+  ['0','0','n','Rnd','round('],['.','.','n','Ran#','Ran()'],['×10ˣ','×10^(','n x10','π','π'],['Ans','Ans','op','%','%'],['=','#exe','eq','≈','#approx']];
+ let SH=false;const shBtns=[];
+ const setSh=v=>{SH=v;km.classList.toggle('sh',v);shBtns.forEach(b=>b.classList.toggle('on',v))};
+ const clickSel=q=>{const e=document.querySelector(q);if(e)e.click()};
+ let fresh=false;const OPS=/^(\+|−|×|÷|\^|!|%|\/|×10)/;
+ const balance=()=>{const e=$('expr');const o=(e.value.match(/\(/g)||[]).length-(e.value.match(/\)/g)||[]).length;if(o>0)e.value+=')'.repeat(o)};
+ const act=k=>{
+  if(k==='#exe'||k==='#approx'){balance();keyPress('#exe');if(k==='#approx'&&FMT!=='norm')clickSel('[data-fmt="norm"]');fresh=true;return}
+  if(k==='#ac'||k==='#del'||k==='#reset')fresh=false;
+  if(fresh&&!k.startsWith('#')){const e=$('expr');e.value=OPS.test(k)?'Ans':'';e.focus();e.setSelectionRange(e.value.length,e.value.length);fresh=false}
+  switch(k){
+  case '#npr':case '#ncr':{const f=k==='#npr'?'nPr(':'nCr(',e=$('expr');const s0=e.selectionStart??e.value.length,before=e.value.slice(0,s0),m=before.match(/(Ans|[\d.]+)$/);
+    if(m){const nb=before.slice(0,-m[1].length)+f+m[1]+',';e.value=nb+e.value.slice(s0);e.focus();e.setSelectionRange(nb.length,nb.length);livePreview()}else keyPress(f);break}
+  case '#optn':setFx(true);break;
+  case '#solve':{const v=$('expr').value.trim();clickSel('#tabs button[data-t="eq"]');clickSel('.sub[data-g="eq"] button[data-p="eqsolve"]');if(v&&/x/.test(v))$('sexpr').value=v;break}
+  case '#int':clickSel('#tabs button[data-t="calcu"]');break;
+  case '#const':case '#conv':clickSel('#tabs button[data-t="unit"]');break;
+  case '#dms':{const v=Number(scope.Ans);if(!isFinite(v))break;const a=Math.abs(v),d=Math.floor(a),mf=(a-d)*60,m=Math.floor(mf),sx=(mf-m)*60;$('res').textContent=(v<0?'−':'')+d+'°'+m+'′'+sx.toFixed(2)+'″';break}
+  case '#sd':clickSel(`[data-fmt="${FMT==='frac'?'norm':'frac'}"]`);break;
+  case '#eng':clickSel(`[data-fmt="${FMT==='eng'?'norm':'eng'}"]`);break;
+  case '#sto':clickSel('.mem [data-m="MS"]');break;case '#rcl':clickSel('.mem [data-m="MR"]');break;
+  case '#mplus':clickSel('.mem [data-m="M+"]');break;case '#mminus':clickSel('.mem [data-m="M-"]');break;
+  case '#reset':keyPress('#ac');clickSel('.mem [data-m="MC"]');break;
+  default:keyPress(k)}};
+ const mk=(box,[l,k,c,sl,sk])=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;
+  b.innerHTML=(sl?`<span class="s">${sl}</span>`:'<span class="s"></span>')+`<span class="m">${l}</span>`;
+  if(k==='#shift'){shBtns.push(b);b.onclick=()=>setSh(!SH)}
+  else b.onclick=()=>{const use=SH&&sk?sk:k;setSh(false);act(use)};
+  box.appendChild(b)};
+ const kf=document.createElement('div');kf.className='kf';KF.forEach(d=>mk(kf,d));
+ const kn=document.createElement('div');kn.className='kn';KN.forEach(d=>mk(kn,d));
+ km.append(kf,kn);
  const HIDE=new Set(['0','1','2','3','4','5','6','7','8','9','.','÷','×','−','+','π','EXE','×10ˣ']);
  $('keys').querySelectorAll('button').forEach(b=>{if(HIDE.has(b.textContent))b.classList.add('bk')});
  const mob=matchMedia('(max-width:780px)');
