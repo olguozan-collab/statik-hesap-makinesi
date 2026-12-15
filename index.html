@@ -224,6 +224,10 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #updbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0003;border-radius:8px;padding:10px 14px;display:none;gap:10px;align-items:center;font-size:14px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 #updbar.on{display:flex}
+#instbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:39;width:max-content;max-width:calc(100% - 24px);background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px #0004;border-radius:10px;padding:10px 12px;display:none;gap:10px;align-items:center;font-size:14px;line-height:1.4;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+#instbar.on{display:flex}
+#instbar .x{border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 6px;border-radius:5px}
+#instbar .x:hover{background:var(--keyh)}
 </style>
 </head>
 <body>
@@ -1489,6 +1493,22 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  if(matchMedia('(pointer:coarse)').matches)$('expr').setAttribute('inputmode','none');
  const hdr=()=>document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px');
  hdr();addEventListener('resize',hdr);
+})();
+
+/* ================= KURULUM YARDIMI ================= */
+(function(){
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(standalone||location.protocol==='file:')return;
+ try{if(localStorage.getItem('statik-kurulum-gizle')==='1')return}catch(e){}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const bar=document.createElement('div');bar.id='instbar';document.body.appendChild(bar);
+ const close=()=>{bar.classList.remove('on');try{localStorage.setItem('statik-kurulum-gizle','1')}catch(e){}};
+ const show=html=>{bar.innerHTML=html+'<button class="x" aria-label="Kapat" title="Kapat">✕</button>';bar.querySelector('.x').onclick=close;bar.classList.add('on')};
+ if(ios)setTimeout(()=>show('<span>📲 Uygulama olarak kurmak için <b>Paylaş</b> düğmesine (kare içinde yukarı ok), sonra <b>Ana Ekrana Ekle</b>\'ye basın.</span>'),1200);
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const d=e;
+   show('<span>📲 Bu hesap makinesini uygulama olarak kurun.</span><button class="btn sm" style="margin:0" id="instgo">Yükle</button>');
+   $('instgo').onclick=async()=>{d.prompt();try{await d.userChoice}catch(_){}bar.classList.remove('on')}});
+ window.addEventListener('appinstalled',()=>bar.classList.remove('on'));
 })();
 
 /* ================= ÇEVRİMDIŞI UYGULAMA (PWA) ================= */
