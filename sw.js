@@ -1,7 +1,8 @@
 /* Statik Hesap Makinesi – çevrimdışı çalışma.
-   Uygulamayı güncellediğinizde aşağıdaki SURUM değerini değiştirin (ör. v1.2.1 → v1.2.2);
-   kullanıcılara "Yeni sürüm hazır" bildirimi çıkar. */
-const SURUM = 'statik-v1.2.7';
+   İnternet varken sayfa her açılışta sunucudan EN YENİ hâliyle gelir;
+   internet yoksa son kaydedilen sürüm açılır.
+   Güncellemede aşağıdaki SURUM değerini bir artırmak yeterlidir. */
+const SURUM = 'statik-v1.2.8';
 const DOSYALAR = [
   './',
   './index.html',
@@ -16,7 +17,8 @@ const DOSYALAR = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR)));
+  self.skipWaiting(); // yeni sürüm beklemeden devreye girsin
+  e.waitUntil(caches.open(SURUM).then(c => c.addAll(DOSYALAR.map(u => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', e => {
@@ -32,10 +34,28 @@ self.addEventListener('message', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const sayfa = req.mode === 'navigate' || req.destination === 'document';
+  if (sayfa) {
+    // Önce internet (her zaman en yeni sürüm), olmazsa kayıtlı kopya
+    e.respondWith(
+      fetch(req, { cache: 'no-store' }).then(res => {
+        const kopya = res.clone();
+        caches.open(SURUM).then(c => c.put('./index.html', kopya));
+        return res;
+      }).catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+    );
+    return;
+  }
+  // Diğer dosyalar: kayıtlı kopyayı hemen ver, arkada güncelle
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).catch(() => {
-      if (e.request.mode === 'navigate') return caches.match('./index.html');
-    }))
+    caches.match(req, { ignoreSearch: true }).then(hit => {
+      const ag = fetch(req).then(res => {
+        if (res.ok) { const k = res.clone(); caches.open(SURUM).then(c => c.put(req, k)); }
+        return res;
+      }).catch(() => hit);
+      return hit || ag;
+    })
   );
 });
