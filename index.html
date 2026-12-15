@@ -278,7 +278,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about">Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.2.6</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
@@ -1520,10 +1520,10 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
 (function(){
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  if(standalone||location.protocol==='file:')return;
- try{if(localStorage.getItem('statik-kurulum-gizle')==='1')return}catch(e){}
+ try{if(sessionStorage.getItem('statik-kurulum-gizle')==='1')return}catch(e){}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const bar=document.createElement('div');bar.id='instbar';document.body.appendChild(bar);
- const close=()=>{bar.classList.remove('on');try{localStorage.setItem('statik-kurulum-gizle','1')}catch(e){}};
+ const close=()=>{bar.classList.remove('on');try{sessionStorage.setItem('statik-kurulum-gizle','1')}catch(e){}};
  const show=html=>{bar.innerHTML=html+'<button class="x" aria-label="Kapat" title="Kapat">✕</button>';bar.querySelector('.x').onclick=close;bar.classList.add('on')};
  if(ios)setTimeout(()=>{show('<span>📲 <b style="background:none;padding:0">Uygulama olarak kurun:</b><br>Safari\'nin <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b>\'yi seçin.</span>');const a=document.createElement('div');a.className='arr';a.textContent='▼';bar.appendChild(a)},1200);
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const d=e;
