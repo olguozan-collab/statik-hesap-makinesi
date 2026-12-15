@@ -233,6 +233,19 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
 #instbar .arr{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-size:22px;color:#0a84ff;animation:instArr 1s ease-in-out infinite;text-shadow:0 0 6px #fff}
 @keyframes instIn{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes instArr{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+#instpill{display:flex;gap:6px;margin-top:6px;flex:0 0 auto}
+#instpill .go{flex:1;border:0;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0067c0,#0a84ff);box-shadow:0 4px 14px #0067c055;cursor:pointer;animation:pillPulse 2.4s ease-in-out infinite}
+#instpill .x{border:0;border-radius:10px;width:44px;font-size:15px;background:var(--keyop);color:var(--mut);cursor:pointer}
+@keyframes pillPulse{0%,100%{box-shadow:0 4px 14px #0067c055}50%{box-shadow:0 4px 22px #0a84ffaa}}
+#instDlg{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#0007;padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+#instDlg.on{display:flex}
+#instDlg .box{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px #0006;width:100%;max-width:400px;padding:18px}
+#instDlg h2{margin:0 0 8px;font-size:19px}
+#instDlg ol{margin:0;padding-left:22px;line-height:1.6;font-size:15px}
+#instDlg li{margin:6px 0}
+#instDlg .sh{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 4px;font-size:12px;font-weight:700}
+#instDlg .arr{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:34px;color:#4cc2ff;text-shadow:0 0 10px #000;animation:instArr 1s ease-in-out infinite}
+@media(max-width:780px){body.hasinst .card.sci{min-height:540px}}
 /* paylaş penceresi */
 #shareBtn{width:40px;height:36px;border:0;border-radius:5px;background:transparent;color:var(--ink);font-size:17px;cursor:pointer;flex:0 0 auto}
 #shareBtn:hover{background:var(--keyh)}
@@ -278,7 +291,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about"><b>Sürüm 1.2.6</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.2.7</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
@@ -1522,14 +1535,28 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  if(standalone||location.protocol==='file:')return;
  try{if(sessionStorage.getItem('statik-kurulum-gizle')==='1')return}catch(e){}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const bar=document.createElement('div');bar.id='instbar';document.body.appendChild(bar);
- const close=()=>{bar.classList.remove('on');try{sessionStorage.setItem('statik-kurulum-gizle','1')}catch(e){}};
- const show=html=>{bar.innerHTML=html+'<button class="x" aria-label="Kapat" title="Kapat">✕</button>';bar.querySelector('.x').onclick=close;bar.classList.add('on')};
- if(ios)setTimeout(()=>{show('<span>📲 <b style="background:none;padding:0">Uygulama olarak kurun:</b><br>Safari\'nin <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b>\'yi seçin.</span>');const a=document.createElement('div');a.className='arr';a.textContent='▼';bar.appendChild(a)},1200);
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const d=e;
-   show('<span>📲 Bu hesap makinesini uygulama olarak kurun.</span><button class="btn sm" style="margin:0" id="instgo">Yükle</button>');
-   $('instgo').onclick=async()=>{d.prompt();try{await d.userChoice}catch(_){}bar.classList.remove('on')}});
- window.addEventListener('appinstalled',()=>bar.classList.remove('on'));
+ let deferred=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+ const pill=document.createElement('div');pill.id='instpill';
+ pill.innerHTML='<button type="button" class="go">📲 Ana ekrana kısayol ekle</button><button type="button" class="x" aria-label="Kapat" title="Kapat">✕</button>';
+ document.querySelector('.card.sci').appendChild(pill);document.body.classList.add('hasinst');
+ const hide=()=>{pill.remove();document.body.classList.remove('hasinst');try{sessionStorage.setItem('statik-kurulum-gizle','1')}catch(e){}};
+ pill.querySelector('.x').onclick=hide;
+ const dlg=document.createElement('div');dlg.id='instDlg';
+ dlg.innerHTML=`<div class="box" role="dialog" aria-label="Ana ekrana ekle"><h2>📲 Ana ekrana ekle</h2>
+  <ol>${ios?`<li>Ekranın altındaki <b>⋯</b> (üç nokta) ya da <b>Paylaş</b> <span class="sh">□↑</span> düğmesine basın.</li>
+  <li>Açılan menüde <b>Paylaş</b>'a basın (doğrudan liste açıldıysa bu adımı geçin).</li>
+  <li>Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>'ye basın.</li>
+  <li>Sağ üstteki <b>Ekle</b>'ye basın. Simge ana ekranınıza gelir.</li>`
+  :`<li>Tarayıcının menüsünü açın (<b>⋮</b> veya <b>⋯</b>).</li><li><b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seçin.</li><li><b>Yükle / Ekle</b> ile onaylayın.</li>`}</ol>
+  ${ios?'<p class="note">Bağlantıyı başka bir uygulamanın (WhatsApp, Claude vb.) içinden açtıysanız önce <b>Safari\'de aç</b>ın. Apple, kısayolu sayfanın kendisinin eklemesine izin vermiyor; bu adımlar yalnızca bir kez yapılır.</p>':''}
+  <button type="button" class="btn" style="width:100%;margin-top:12px">Tamam</button></div><div class="arr">▼</div>`;
+ document.body.appendChild(dlg);
+ const close=()=>dlg.classList.remove('on');dlg.querySelector('.btn').onclick=close;dlg.onclick=e=>{if(e.target===dlg)close()};
+ pill.querySelector('.go').onclick=async()=>{
+   if(deferred){const d=deferred;deferred=null;d.prompt();try{const r=await d.userChoice;if(r&&r.outcome==='accepted')hide()}catch(e){}return}
+   dlg.classList.add('on')};
+ window.addEventListener('appinstalled',hide);
 })();
 
 /* ================= PAYLAŞ ================= */
