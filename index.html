@@ -178,6 +178,12 @@ th{background:var(--keyop)}
 .hist div:hover{background:var(--keyh)}
 .hist b{display:block;float:none;font-size:20px;font-weight:600;color:var(--ink)}
 footer{border-top:0}
+.qsw{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:8px;background:var(--keyop);border:1px solid var(--line)}
+.qsw button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.qsw button:hover{background:var(--keyh)}
+.qsw button.on{background:var(--acc);color:var(--accink)}
+@media(max-width:780px){.qsw button{padding:7px 10px;font-size:13.5px}.titlebar .ver{display:none}.titlebar h1{font-size:19px}}
+@media(max-width:360px){.qsw button{padding:6px 7px;font-size:12.5px}}
 #keysM,#fxT{display:none}
 .mem button.fxt{color:var(--acc);font-size:14px}
 .mem button.fxt.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
@@ -224,6 +230,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
 <header class="titlebar">
   <button id="hamb" type="button" aria-label="Menüyü aç" title="Menüyü aç">☰</button>
   <h1><span id="modeTitle">Bilimsel</span> <span class="ver">v1.2</span></h1>
+  <div class="qsw" role="tablist"><button type="button" data-q="sci">🧮 Bilimsel</button><button type="button" data-q="eng">🏗️ İnşaat</button></div>
   <div class="author">Hazırlayan: <b>Y. İnşaat Mühendisi Olgu OZAN</b> · ✉️ <a href="mailto:olguozan@gmail.com" style="color:inherit">olguozan@gmail.com</a></div>
   <p>Bilimsel hesap, denklem çözücü, matris, istatistik, birimler ve betonarme / statik araçları. Form kutularında ondalık için nokta ya da virgül kullanılabilir; bilimsel hesapta ondalık nokta (2.5), argüman ayırıcı virgüldür: nCr(5,2).</p>
 </header>
@@ -1450,6 +1457,18 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
    else if(k==='MS')MEM=cur();else if(k==='M+')MEM=(MEM||0)+cur();else if(k==='M-')MEM=(MEM||0)-cur();memUpd()}
    catch(e){$('res').innerHTML='<span style="color:var(--bad);font-size:15px">Hata: '+e.message+'</span>'}});
  memUpd();
+})();
+
+/* ================= ÖN SAYFA: BİLİMSEL / İNŞAAT ================= */
+(function(){
+ const tab=t=>document.querySelector(`#tabs button[data-t="${t}"]`);
+ const sync=()=>{const on=document.querySelector('#tabs button.on');const t=on?on.dataset.t:'';
+   document.querySelectorAll('.qsw button').forEach(b=>b.classList.toggle('on',b.dataset.q===t));
+   try{if(t)localStorage.setItem('statik-sekme',t)}catch(e){}};
+ document.querySelectorAll('.qsw button').forEach(b=>b.onclick=()=>{const t=tab(b.dataset.q);if(t)t.click();window.scrollTo(0,0)});
+ document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{sync();setTimeout(()=>window.scrollTo(0,0),0)}));
+ try{const s=localStorage.getItem('statik-sekme');if(!(location.hash||'').slice(1)&&s&&s!=='sci'&&tab(s))tab(s).click()}catch(e){}
+ sync();
 })();
 
 /* ================= MOBİL TUŞ TAKIMI ================= */
