@@ -2,7 +2,7 @@
    İnternet varken sayfa her açılışta sunucudan EN YENİ hâliyle gelir;
    internet yoksa son kaydedilen sürüm açılır.
    Güncellemede aşağıdaki SURUM değerini bir artırmak yeterlidir. */
-const SURUM = 'statik-v1.2.9';
+const SURUM = 'statik-v1.3.0';
 const DOSYALAR = [
   './',
   './index.html',

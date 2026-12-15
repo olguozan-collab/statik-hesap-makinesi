@@ -226,6 +226,53 @@ footer{border-top:0}
  .card.sci .disp .res{font-size:54px;min-height:70px}
  #keysM button.n{font-size:26px}
 }
+/* ===== İnşaat: premium araç ekranı ===== */
+#eng.home .sub,#eng.home .pane,#eng.home #engBar{display:none!important}
+#eng:not(.home) #engHome{display:none}
+#engHome .hero{position:relative;overflow:hidden;border-radius:14px;padding:22px 20px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#0b3d91 0%,#0067c0 55%,#2aa4e8 100%);box-shadow:0 10px 30px #0067c033}
+#engHome .hero::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(#ffffff2e,transparent 70%)}
+#engHome .hero .k{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;background:#ffffff26;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+#engHome .hero h2{margin:0;font-size:22px;font-weight:700;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+#engHome .hero p{margin:6px 0 0;font-size:13.5px;opacity:.9}
+#engHome .recent{display:flex;align-items:center;gap:10px;width:100%;margin:-4px 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+#engHome .recent:hover{border-color:var(--acc)}
+#engHome .recent small{color:var(--mut);display:block;font-size:11.5px}
+#engHome .recent .go{margin-left:auto;color:var(--acc);font-weight:700}
+#engHome .grp{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px}
+#engHome .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#engHome .tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s,border-color .12s;position:relative}
+#engHome .tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0000001f;border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+#engHome .tile:active{transform:none}
+#engHome .ti{grid-row:1/3;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 4px 12px color-mix(in srgb,var(--g2) 40%,transparent)}
+#engHome .tt{font-weight:650;font-size:14.5px;line-height:1.25}
+#engHome .td{font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+#engHome .tile.feat{grid-column:1/-1;padding:16px;border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card))}
+#engHome .tile.feat .ti{width:56px;height:56px;font-size:16px}
+#engHome .tile.feat .tt{font-size:16px}
+#engHome .badge{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--acc);color:var(--accink)}
+#engBar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:8px 2px;margin:-4px 0 6px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#engBar .back,#engBar .cp{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#engBar .back{color:var(--acc)}
+#engBar .back:hover,#engBar .cp:hover{background:var(--keyh)}
+#engBar .tt{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eng .sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;gap:6px;padding:2px 0 10px;margin-bottom:6px}
+#eng .sub::-webkit-scrollbar{display:none}
+#eng .sub button{border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 13px;font-size:13px;color:var(--ink)}
+#eng .sub button.on{background:var(--acc);color:var(--accink);border-color:transparent;font-weight:600}
+#eng .sub button.on::after{display:none}
+#eng .card{border-radius:12px}
+#eng .card h2{font-size:16.5px;display:flex;align-items:center;gap:8px}
+#eng .card h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--acc);flex:0 0 auto}
+#eng .out{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.7;box-shadow:var(--shadow)}
+#eng .out .ok,#eng .out .bad{padding:1px 7px;border-radius:6px}
+#eng .out .ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+#eng .out .bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+#eng .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);font-weight:600;margin-left:8px}
+#eng .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+#eng .flash{animation:outFlash .6s ease}
+@keyframes outFlash{from{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}to{box-shadow:var(--shadow)}}
+#eng .out{font-family:inherit;font-variant-numeric:tabular-nums}
+@media(max-width:780px){#engHome .tiles{grid-template-columns:1fr;gap:8px}#engHome .tile{padding:11px 12px}#engHome .ti{width:42px;height:42px;font-size:13.5px}#engHome .tt{font-size:14.5px}#engHome .td{font-size:12px}#engHome .hero{padding:18px 16px}#engHome .hero h2{font-size:19px}#engHome .badge{top:8px;right:8px}#eng .out{font-size:14px;line-height:1.65;padding:11px 12px}#engBar .cp{padding:7px 10px}}
 /* uygulama modu: çentik / güvenli alan ve dokunma */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent}
 .titlebar{padding-top:calc(10px + env(safe-area-inset-top))}
@@ -301,7 +348,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about"><b>Sürüm 1.2.9</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.3.0</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
@@ -548,6 +595,8 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
 
 <!-- ================= İNŞAAT ================= -->
 <section id="eng">
+ <div id="engHome"></div>
+ <div id="engBar"><button type="button" class="back" id="engBack">‹ Araçlar</button><div class="tt" id="engTitle"></div><button type="button" class="cp" id="engCopy">📋 Kopyala</button></div>
  <div class="sub" data-g="eng">
   <button data-p="kbeam" class="on">⭐ Kiriş analizi + çift donatı</button>
   <button data-p="rebar">Donatı ağırlığı</button>
@@ -1517,6 +1566,60 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{sync();setTimeout(()=>window.scrollTo(0,0),0)}));
  try{const s=localStorage.getItem('statik-sekme');if(!(location.hash||'').slice(1)&&s&&s!=='sci'&&tab(s))tab(s).click()}catch(e){}
  sync();
+})();
+
+/* ================= İNŞAAT: ARAÇ EKRANI ================= */
+(function(){
+ const sec=$('eng');if(!sec)return;
+ const G={tas:['#0b5cd5','#3b9cff'],don:['#0f8b6f','#2fc79b'],sta:['#6941c6','#9e77ed'],tem:['#c4570c','#f79009'],ref:['#475467','#98a2b3']};
+ const T=[
+  ['kbeam','M·V','Kiriş analizi + çift donatı','Yükleri girin; M, V, sehim diyagramları ve TS500 tek/çift donatı tasarımı','tas',1],
+  ['beam','Md','Hızlı kiriş tasarımı','Md ve Vd\'den boyuna donatı ve etriye','tas'],
+  ['col','N','Kolon kontrolü','Eksenel yük, TS500 ve TBDY 2018 sınırları','tas'],
+  ['slab','▦','Döşeme','Ön boyut, tasarım yükü ve moment','tas'],
+  ['rebar','kg','Donatı ağırlığı','Çap, adet, boy → kg ve ton','don'],
+  ['rmet','Σ','Donatı metrajı','Poz listesi, çapa göre özet','don'],
+  ['ras','Ø','As → çubuk seçimi','Gerekli alandan çubuk seçenekleri','don'],
+  ['stc','δ','Statik: M, V, sehim','Tek açıklıklı kiriş formülleri','sta'],
+  ['sec','I','Kesit özellikleri','A, I, W, i — 6 kesit tipi','sta'],
+  ['buck','Pcr','Burkulma','Euler kritik yükü ve narinlik','sta'],
+  ['footing','σ','Tekil temel','Zemin gerilmesinden temel boyutu','tem'],
+  ['mtr','m³','Beton & kalıp metrajı','Hacim, kalıp alanı, tahmini donatı','tem'],
+  ['matl','fck','Malzeme tablosu','TS500 beton ve çelik değerleri','ref']];
+ const GN={tas:'Analiz ve tasarım',don:'Donatı',sta:'Statik ve kesit',tem:'Temel ve metraj',ref:'Referans'};
+ const byId=Object.fromEntries(T.map(t=>[t[0],t]));
+ const tile=t=>`<button type="button" class="tile${t[5]?' feat':''}" data-go="${t[0]}"><span class="ti" style="--g1:${G[t[4]][0]};--g2:${G[t[4]][1]}">${t[1]}</span><span class="tt">${t[2]}</span><span class="td">${t[3]}</span>${t[5]?'<span class="badge">Öne çıkan</span>':''}</button>`;
+ let last=null;try{last=localStorage.getItem('statik-arac')}catch(e){}
+ const render=()=>{let h=`<div class="hero"><div class="k">TS500 · TBDY 2018</div><h2>İnşaat Mühendisliği Araçları</h2><p>Betonarme tasarım, statik analiz, donatı ve metraj — sonuçlar siz yazarken hesaplanır.</p></div>`;
+  if(last&&byId[last])h+=`<button type="button" class="recent" data-go="${last}"><span class="ti" style="width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;background:linear-gradient(135deg,${G[byId[last][4]][0]},${G[byId[last][4]][1]})">${byId[last][1]}</span><span><small>Son kullanılan</small>${byId[last][2]}</span><span class="go">Devam ›</span></button>`;
+  Object.keys(GN).forEach(g=>{h+=`<div class="grp">${GN[g]}</div><div class="tiles">${T.filter(t=>t[4]===g).map(tile).join('')}</div>`});
+  $('engHome').innerHTML=h;$('engHome').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(b.dataset.go))};
+ const BTN=/^(kCalc|rebarW|asSel|slabAs|beamDesign|colCheck|slabCalc|staticCalc|secCalc|buckCalc|footCalc|metraj)\(/;
+ const calcBtns=root=>[...root.querySelectorAll('.btn:not(.alt)')].filter(b=>BTN.test(b.getAttribute('onclick')||''));
+ const activePane=()=>sec.querySelector(':scope>.pane.on');
+ const home=()=>{sec.classList.add('home');render();window.scrollTo(0,0)};
+ function open(p){const b=sec.querySelector(`.sub button[data-p="${p}"]`);if(!b)return;b.click();sec.classList.remove('home');
+  $('engTitle').textContent=byId[p]?byId[p][2]:b.textContent;last=p;try{localStorage.setItem('statik-arac',p)}catch(e){}
+  b.scrollIntoView({block:'nearest',inline:'center'});window.scrollTo(0,0);
+  const pane=activePane();if(pane)calcBtns(pane).forEach(x=>{const o=x.parentElement.querySelector('.out');if(o&&!o.textContent.trim())try{x.click()}catch(e){}})}
+ sec.querySelectorAll('.sub button').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p;$('engTitle').textContent=byId[p]?byId[p][2]:b.textContent;last=p;try{localStorage.setItem('statik-arac',p)}catch(e){}
+   const pane=activePane();if(pane)calcBtns(pane).forEach(x=>{const o=x.parentElement.querySelector('.out');if(o&&!o.textContent.trim())try{x.click()}catch(e){}})}));
+ $('engBack').onclick=home;
+ // canlı hesap: değer değişince ilgili "Hesapla" otomatik çalışır
+ let tm=null;
+ const auto=e=>{const el=e.target;if(!el.matches('input,select')||sec.classList.contains('home'))return;const card=el.closest('.card');if(!card)return;
+   const bs=calcBtns(card);if(!bs.length)return;const b=bs.find(x=>el.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)||bs[bs.length-1];
+   clearTimeout(tm);tm=setTimeout(()=>{try{b.click()}catch(_){}const o=card.querySelector('.out');if(o){o.classList.remove('flash');void o.offsetWidth;o.classList.add('flash')}},450)};
+ sec.addEventListener('input',auto);sec.addEventListener('change',auto);
+ sec.querySelectorAll('.pane .card').forEach(c=>{if(calcBtns(c).length){const h=c.querySelector('h2');if(h&&!h.querySelector('.live'))h.insertAdjacentHTML('beforeend','<span class="live" title="Değer değiştikçe sonuç güncellenir">canlı</span>')}});
+ $('engCopy').onclick=async()=>{const pane=activePane();if(!pane)return;const t=[...pane.querySelectorAll('.out,#kdes')].map(o=>o.innerText.trim()).filter(Boolean).join('\n\n');
+   const head=`${$('engTitle').textContent}\nStatik Hesap Makinesi – Y. İnş. Müh. Olgu OZAN\n\n`;
+   try{await navigator.clipboard.writeText(head+t);$('engCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('engCopy').textContent='📋 Kopyala',1800)}catch(e){}};
+ // İnşaat'a zaten bakarken tekrar İnşaat'a basınca ana ekrana dön
+ document.querySelectorAll('.qsw button[data-q="eng"]').forEach(b=>b.addEventListener('click',()=>{},true));
+ const qe=document.querySelector('.qsw button[data-q="eng"]');
+ if(qe)qe.addEventListener('pointerdown',()=>{if(sec.classList.contains('on'))home()});
+ home();
 })();
 
 /* ================= MOBİL TUŞ TAKIMI ================= */
