@@ -178,7 +178,38 @@ th{background:var(--keyop)}
 .hist div:hover{background:var(--keyh)}
 .hist b{display:block;float:none;font-size:20px;font-weight:600;color:var(--ink)}
 footer{border-top:0}
-@media(max-width:780px){.calc{grid-template-columns:1fr}.disp .res{font-size:40px}.keys button{min-height:44px}.titlebar p{display:none}.titlebar .author{font-size:11.5px}}
+#keysM,#fxT{display:none}
+.mem button.fxt{color:var(--acc);font-size:14px}
+.mem button.fxt.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+@media(max-width:780px){
+ .calc{grid-template-columns:minmax(0,1fr);gap:8px}
+ .calc>*{min-width:0}
+ .titlebar{padding:calc(4px + env(safe-area-inset-top)) 6px 0}
+ .titlebar h1{font-size:20px}
+ .titlebar p,.titlebar .author{display:none}
+ main{padding:6px 6px 0}
+ .card.sci{display:flex;flex-direction:column;height:calc(100vh - var(--hdr,48px) - 14px - env(safe-area-inset-bottom));height:calc(100dvh - var(--hdr,48px) - 14px - env(safe-area-inset-bottom));min-height:500px;padding:6px;margin-bottom:8px}
+ .card.sci>.note{display:none}
+ .disp{padding:0 2px 2px}
+ .disp .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .disp .bar::-webkit-scrollbar{display:none}
+ .disp .bar span{flex:0 0 auto;padding:4px 8px}
+ .disp input{font-size:16px}
+ .disp .res{font-size:44px;min-height:58px}
+ .mem button{padding:7px 0}
+ .keys{flex:1;min-height:0;grid-auto-rows:1fr;gap:4px}
+ .keys button{min-height:0;padding:0;border-radius:8px}
+ #keys{display:none}
+ #keysM{display:grid;grid-template-columns:repeat(5,1fr)}
+ .card.sci.fx #keys{display:grid}
+ .card.sci.fx #keysM{display:none}
+ .card.sci #keys .bk{display:none}
+ #keys button{font-size:15px}
+ #keysM button{font-size:22px}
+ #keysM button.n{font-size:28px}
+ #keysM button.eq{font-size:28px}
+ #fxT{display:block}
+}
 /* uygulama modu: çentik / güvenli alan ve dokunma */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent}
 .titlebar{padding-top:calc(10px + env(safe-area-inset-top))}
@@ -235,8 +266,9 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
    <input id="expr" autocomplete="off" spellcheck="false" placeholder="Örn: 2×sin(30)+√(16)  veya  A=5">
    <div class="res" id="res">0</div>
   </div>
-  <div class="mem"><button data-m="MC" title="Belleği temizle">MC</button><button data-m="MR" title="Bellekten çağır">MR</button><button data-m="M+" title="Belleğe ekle">M+</button><button data-m="M-" title="Bellekten çıkar">M−</button><button data-m="MS" title="Belleğe kaydet">MS</button></div>
+  <div class="mem"><button id="fxT" type="button" class="fxt" title="Fonksiyon tuşları">f(x)</button><button data-m="MC" title="Belleği temizle">MC</button><button data-m="MR" title="Bellekten çağır">MR</button><button data-m="M+" title="Belleğe ekle">M+</button><button data-m="M-" title="Bellekten çıkar">M−</button><button data-m="MS" title="Belleğe kaydet">MS</button></div>
   <div class="keys" id="keys"></div>
+  <div class="keys" id="keysM"></div>
   <p class="note">Değişken atama: <code>A=12.5</code>, sonra <code>A*2</code>. Son sonuç: <code>Ans</code>. Kompleks sayı: <code>3+4i</code>. Birimli hesap: <code>12 kN/m * (6 m)^2 / 8 to kN m</code>. Klavyede Enter = hesapla.</p>
  </div>
  <div class="card side">
@@ -1418,6 +1450,26 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
    else if(k==='MS')MEM=cur();else if(k==='M+')MEM=(MEM||0)+cur();else if(k==='M-')MEM=(MEM||0)-cur();memUpd()}
    catch(e){$('res').innerHTML='<span style="color:var(--bad);font-size:15px">Hata: '+e.message+'</span>'}});
  memUpd();
+})();
+
+/* ================= MOBİL TUŞ TAKIMI ================= */
+(function(){
+ const card=document.querySelector('.card.sci'),km=$('keysM'),fx=$('fxT');
+ const MK=[['(','(','op'],[')',')','op'],['%','%','op'],['DEL','#del','ac'],['AC','#ac','ac'],
+  ['7','7','n'],['8','8','n'],['9','9','n'],['÷','÷','op'],['π','π','op'],
+  ['4','4','n'],['5','5','n'],['6','6','n'],['×','×','op'],['xʸ','^','op'],
+  ['1','1','n'],['2','2','n'],['3','3','n'],['−','−','op'],['√','√(','op'],
+  ['0','0','n'],['.','.','n'],['Ans','Ans','op'],['+','+','op'],['=','#exe','eq']];
+ MK.forEach(([l,k,c])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.className=c;b.onclick=()=>keyPress(k);km.appendChild(b)});
+ const HIDE=new Set(['0','1','2','3','4','5','6','7','8','9','.','÷','×','−','+','π','EXE','×10ˣ']);
+ $('keys').querySelectorAll('button').forEach(b=>{if(HIDE.has(b.textContent))b.classList.add('bk')});
+ const mob=matchMedia('(max-width:780px)');
+ const setFx=v=>{card.classList.toggle('fx',v);fx.textContent=v?'123':'f(x)';fx.classList.toggle('on',v)};
+ fx.onclick=()=>setFx(!card.classList.contains('fx'));
+ $('keys').addEventListener('click',e=>{if(mob.matches&&card.classList.contains('fx')&&e.target.closest('button'))setFx(false)});
+ if(matchMedia('(pointer:coarse)').matches)$('expr').setAttribute('inputmode','none');
+ const hdr=()=>document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px');
+ hdr();addEventListener('resize',hdr);
 })();
 
 /* ================= ÇEVRİMDIŞI UYGULAMA (PWA) ================= */

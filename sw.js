@@ -1,7 +1,7 @@
 /* Statik Hesap Makinesi – çevrimdışı çalışma.
    Uygulamayı güncellediğinizde aşağıdaki SURUM değerini değiştirin (ör. v1.2.1 → v1.2.2);
    kullanıcılara "Yeni sürüm hazır" bildirimi çıkar. */
-const SURUM = 'statik-v1.2.1';
+const SURUM = 'statik-v1.2.2';
 const DOSYALAR = [
   './',
   './index.html',
