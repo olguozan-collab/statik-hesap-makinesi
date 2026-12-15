@@ -224,10 +224,29 @@ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #updbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0003;border-radius:8px;padding:10px 14px;display:none;gap:10px;align-items:center;font-size:14px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 #updbar.on{display:flex}
-#instbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:39;width:max-content;max-width:calc(100% - 24px);background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px #0004;border-radius:10px;padding:10px 12px;display:none;gap:10px;align-items:center;font-size:14px;line-height:1.4;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-#instbar.on{display:flex}
-#instbar .x{border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 6px;border-radius:5px}
-#instbar .x:hover{background:var(--keyh)}
+#instbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:39;width:max-content;max-width:calc(100% - 20px);background:linear-gradient(135deg,#0067c0,#0a84ff);color:#fff;border:2px solid #ffffffcc;box-shadow:0 10px 30px #0067c066,0 2px 8px #0004;border-radius:14px;padding:12px 12px 12px 14px;display:none;gap:10px;align-items:center;font-size:15px;line-height:1.45;font-weight:500}
+#instbar.on{display:flex;animation:instIn .45s cubic-bezier(.2,1.4,.4,1)}
+#instbar b{color:#fff;font-weight:700;background:#ffffff2e;padding:1px 6px;border-radius:5px;white-space:nowrap}
+#instbar .x{border:0;background:#ffffff26;color:#fff;font-size:15px;cursor:pointer;width:30px;height:30px;border-radius:50%;flex:0 0 auto}
+#instbar .x:hover{background:#ffffff40}
+#instbar .btn{background:#fff;color:#0067c0;font-weight:700;padding:8px 16px}
+#instbar .arr{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-size:22px;color:#0a84ff;animation:instArr 1s ease-in-out infinite;text-shadow:0 0 6px #fff}
+@keyframes instIn{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes instArr{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+/* paylaş penceresi */
+#shareBtn{width:40px;height:36px;border:0;border-radius:5px;background:transparent;color:var(--ink);font-size:17px;cursor:pointer;flex:0 0 auto}
+#shareBtn:hover{background:var(--keyh)}
+#drawer .dbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:5px;font-size:14px;cursor:pointer;margin-top:10px;font-family:inherit}
+#drawer .dbtn:hover{background:var(--keyh)}
+#shareDlg{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#0006;padding:16px}
+#shareDlg.on{display:flex}
+#shareDlg .box{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px #0006;width:100%;max-width:380px;max-height:calc(100% - 20px);overflow:auto;padding:18px;text-align:center}
+#shareDlg h2{margin:0 0 4px;font-size:19px}
+#shareDlg img{width:100%;max-width:300px;border-radius:10px;border:1px solid var(--line);margin:10px 0}
+#shareDlg .lnk{font-size:13px;word-break:break-all;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px;margin:4px 0 10px;user-select:all}
+#shareDlg .row{display:flex;gap:8px}
+#shareDlg .row .btn{flex:1;margin:0}
+#shareDlg .steps{font-size:13px;color:var(--mut);text-align:left;margin:12px 0 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -235,6 +254,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button id="hamb" type="button" aria-label="Menüyü aç" title="Menüyü aç">☰</button>
   <h1><span id="modeTitle">Bilimsel</span> <span class="ver">v1.2</span></h1>
   <div class="qsw" role="tablist"><button type="button" data-q="sci">🧮 Bilimsel</button><button type="button" data-q="eng">🏗️ İnşaat</button></div>
+  <button id="shareBtn" type="button" aria-label="Uygulamayı paylaş" title="Uygulamayı paylaş">📤</button>
   <div class="author">Hazırlayan: <b>Y. İnşaat Mühendisi Olgu OZAN</b> · ✉️ <a href="mailto:olguozan@gmail.com" style="color:inherit">olguozan@gmail.com</a></div>
   <p>Bilimsel hesap, denklem çözücü, matris, istatistik, birimler ve betonarme / statik araçları. Form kutularında ondalık için nokta ya da virgül kullanılabilir; bilimsel hesapta ondalık nokta (2.5), argüman ayırıcı virgüldür: nCr(5,2).</p>
 </header>
@@ -257,6 +277,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <div class="dh">Mühendislik</div>
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
+ <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
  <div class="about">Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
@@ -1504,11 +1525,30 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  const bar=document.createElement('div');bar.id='instbar';document.body.appendChild(bar);
  const close=()=>{bar.classList.remove('on');try{localStorage.setItem('statik-kurulum-gizle','1')}catch(e){}};
  const show=html=>{bar.innerHTML=html+'<button class="x" aria-label="Kapat" title="Kapat">✕</button>';bar.querySelector('.x').onclick=close;bar.classList.add('on')};
- if(ios)setTimeout(()=>show('<span>📲 Uygulama olarak kurmak için <b>Paylaş</b> düğmesine (kare içinde yukarı ok), sonra <b>Ana Ekrana Ekle</b>\'ye basın.</span>'),1200);
+ if(ios)setTimeout(()=>{show('<span>📲 <b style="background:none;padding:0">Uygulama olarak kurun:</b><br>Safari\'nin <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b>\'yi seçin.</span>');const a=document.createElement('div');a.className='arr';a.textContent='▼';bar.appendChild(a)},1200);
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const d=e;
    show('<span>📲 Bu hesap makinesini uygulama olarak kurun.</span><button class="btn sm" style="margin:0" id="instgo">Yükle</button>');
    $('instgo').onclick=async()=>{d.prompt();try{await d.userChoice}catch(_){}bar.classList.remove('on')}});
  window.addEventListener('appinstalled',()=>bar.classList.remove('on'));
+})();
+
+/* ================= PAYLAŞ ================= */
+(function(){
+ const URL_='https://olguozan-collab.github.io/statik-hesap-makinesi/';
+ const d=document.createElement('div');d.id='shareDlg';d.innerHTML=`<div class="box" role="dialog" aria-label="Uygulamayı paylaş">
+  <h2>📤 Uygulamayı paylaş</h2><div class="note" style="margin:0">Karekodu telefon kamerasıyla okutun ya da bağlantıyı gönderin.</div>
+  <img src="icons/paylas-qr.png" alt="Statik Hesap Makinesi karekodu">
+  <div class="lnk">${URL_}</div>
+  <div class="row"><button class="btn" id="shNative">📤 Gönder</button><button class="btn alt" id="shCopy">📋 Kopyala</button></div>
+  <div class="steps"><b>Kurulum:</b><br>📱 iPhone: Safari → Paylaş → <b>Ana Ekrana Ekle</b><br>🤖 Android: Chrome → ⋮ → <b>Uygulamayı yükle</b><br>💻 Bilgisayar: Edge/Chrome → adres çubuğunda <b>Yükle</b></div>
+  <button class="btn alt" id="shClose" style="width:100%;margin-top:14px">Kapat</button></div>`;
+ document.body.appendChild(d);
+ const open=()=>{document.body.classList.remove('dopen');d.classList.add('on')},close=()=>d.classList.remove('on');
+ $('shareBtn').onclick=open;$('shareOpen2').onclick=open;$('shClose').onclick=close;d.onclick=e=>{if(e.target===d)close()};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ const msg='Statik Hesap Makinesi – inşaat mühendisleri için ücretsiz hesap uygulaması (Y. İnş. Müh. Olgu OZAN)';
+ $('shNative').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Statik Hesap Makinesi',text:msg,url:URL_})}catch(e){}}else $('shCopy').click()};
+ $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(URL_);$('shCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('shCopy').textContent='📋 Kopyala',1800)}catch(e){prompt('Bağlantı:',URL_)}};
 })();
 
 /* ================= ÇEVRİMDIŞI UYGULAMA (PWA) ================= */

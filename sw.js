@@ -1,7 +1,7 @@
 /* Statik Hesap Makinesi – çevrimdışı çalışma.
    Uygulamayı güncellediğinizde aşağıdaki SURUM değerini değiştirin (ör. v1.2.1 → v1.2.2);
    kullanıcılara "Yeni sürüm hazır" bildirimi çıkar. */
-const SURUM = 'statik-v1.2.4';
+const SURUM = 'statik-v1.2.5';
 const DOSYALAR = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const DOSYALAR = [
   './icons/icon-512.png',
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon.png'
+  './icons/favicon.png',
+  './icons/paylas-qr.png'
 ];
 
 self.addEventListener('install', e => {
