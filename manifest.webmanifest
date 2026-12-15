@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Statik Hesap Makinesi",
-  "short_name": "Statik Hesap",
+  "name": "CivilCalc – İnşaat Mühendisliği Hesap Makinesi",
+  "short_name": "CivilCalc",
   "description": "İnşaat mühendisleri için bilimsel ve statik hesap makinesi – Olgu OZAN",
   "lang": "tr",
   "start_url": "./",

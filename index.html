@@ -11,9 +11,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Statik Hesap">
+<meta name="apple-mobile-web-app-title" content="CivilCalc">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Statik Hesap Makinesi – İnşaat Mühendisleri İçin</title>
+<title>CivilCalc – İnşaat Mühendisliği Hesap Makinesi</title>
 <script src="math.min.js"></script>
 <style>
 :root{
@@ -345,7 +345,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
 <body>
 <header class="titlebar">
   <button id="hamb" type="button" aria-label="Menüyü aç" title="Menüyü aç">☰</button>
-  <h1><span id="modeTitle">Bilimsel</span> <span class="ver">v1.2</span></h1>
+  <h1><span id="modeTitle">Bilimsel</span> <span class="ver">v1.3</span></h1>
   <div class="qsw" role="tablist"><button type="button" data-q="sci">🧮 Bilimsel</button><button type="button" data-q="eng">🏗️ İnşaat</button></div>
   <button id="shareBtn" type="button" aria-label="Uygulamayı paylaş" title="Uygulamayı paylaş">📤</button>
   <div class="author">Hazırlayan: <b>Y. İnşaat Mühendisi Olgu OZAN</b> · ✉️ <a href="mailto:olguozan@gmail.com" style="color:inherit">olguozan@gmail.com</a></div>
@@ -353,7 +353,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
 </header>
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Modlar">
- <div class="dtop"><button id="hamb2" type="button" aria-label="Menüyü kapat" title="Menüyü kapat">☰</button><span>📐 Statik Hesap Makinesi</span></div>
+ <div class="dtop"><button id="hamb2" type="button" aria-label="Menüyü kapat" title="Menüyü kapat">☰</button><span>📐 CivilCalc</span></div>
  <div id="tabs">
   <div class="dh">Hesap makinesi</div>
   <button data-t="sci" data-name="Bilimsel" class="on"><span class="ic">🧮</span>Bilimsel</button>
@@ -371,7 +371,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about"><b>Sürüm 1.3.1</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.3.2</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
@@ -874,7 +874,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
  </div></div>
 </section>
 </main>
-<footer>© Y. İnşaat Mühendisi Olgu OZAN · Statik Hesap Makinesi · <b>Sürüm 1.2</b> (Kasım 2026) · Yenilik: kiriş analizi ve çift donatılı tasarım<br>İletişim: <a href="mailto:olguozan@gmail.com" style="color:inherit">olguozan@gmail.com</a></footer>
+<footer>© Y. İnşaat Mühendisi Olgu OZAN · <b>CivilCalc</b> – Civil Engineering Calculator · <b>Sürüm 1.3</b> (Aralık 2026) · Yenilik: yeni arayüz, telefon uygulaması, bilimsel tuş dizilimi, İnşaat araç ekranı<br>İletişim: <a href="mailto:olguozan@gmail.com" style="color:inherit">olguozan@gmail.com</a></footer>
 
 <script>
 "use strict";
@@ -1636,7 +1636,7 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  sec.addEventListener('input',auto);sec.addEventListener('change',auto);
  sec.querySelectorAll('.pane .card').forEach(c=>{if(calcBtns(c).length){const h=c.querySelector('h2');if(h&&!h.querySelector('.live'))h.insertAdjacentHTML('beforeend','<span class="live" title="Değer değiştikçe sonuç güncellenir">canlı</span>')}});
  $('engCopy').onclick=async()=>{const pane=activePane();if(!pane)return;const t=[...pane.querySelectorAll('.out,#kdes')].map(o=>o.innerText.trim()).filter(Boolean).join('\n\n');
-   const head=`${$('engTitle').textContent}\nStatik Hesap Makinesi – Y. İnş. Müh. Olgu OZAN\n\n`;
+   const head=`${$('engTitle').textContent}\nCivilCalc – Y. İnş. Müh. Olgu OZAN\n\n`;
    try{await navigator.clipboard.writeText(head+t);$('engCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('engCopy').textContent='📋 Kopyala',1800)}catch(e){}};
  // İnşaat'a zaten bakarken tekrar İnşaat'a basınca ana ekrana dön
  document.querySelectorAll('.qsw button[data-q="eng"]').forEach(b=>b.addEventListener('click',()=>{},true));
@@ -1736,7 +1736,7 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  const URL_='https://olguozan-collab.github.io/statik-hesap-makinesi/';
  const d=document.createElement('div');d.id='shareDlg';d.innerHTML=`<div class="box" role="dialog" aria-label="Uygulamayı paylaş">
   <h2>📤 Uygulamayı paylaş</h2><div class="note" style="margin:0">Karekodu telefon kamerasıyla okutun ya da bağlantıyı gönderin.</div>
-  <img src="icons/paylas-qr.png" alt="Statik Hesap Makinesi karekodu">
+  <img src="icons/paylas-qr.png" alt="CivilCalc karekodu">
   <div class="lnk">${URL_}</div>
   <div class="row"><button class="btn" id="shNative">📤 Gönder</button><button class="btn alt" id="shCopy">📋 Kopyala</button></div>
   <div class="steps"><b>Kurulum:</b><br>📱 iPhone: Safari → Paylaş → <b>Ana Ekrana Ekle</b><br>🤖 Android: Chrome → ⋮ → <b>Uygulamayı yükle</b><br>💻 Bilgisayar: Edge/Chrome → adres çubuğunda <b>Yükle</b></div>
@@ -1745,8 +1745,8 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  const open=()=>{document.body.classList.remove('dopen');d.classList.add('on')},close=()=>d.classList.remove('on');
  $('shareBtn').onclick=open;$('shareOpen2').onclick=open;$('shClose').onclick=close;d.onclick=e=>{if(e.target===d)close()};
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- const msg='Statik Hesap Makinesi – inşaat mühendisleri için ücretsiz hesap uygulaması (Y. İnş. Müh. Olgu OZAN)';
- $('shNative').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'Statik Hesap Makinesi',text:msg,url:URL_})}catch(e){}}else $('shCopy').click()};
+ const msg='CivilCalc – inşaat mühendisleri için ücretsiz hesap uygulaması (Y. İnş. Müh. Olgu OZAN)';
+ $('shNative').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'CivilCalc',text:msg,url:URL_})}catch(e){}}else $('shCopy').click()};
  $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(URL_);$('shCopy').textContent='✓ Kopyalandı';setTimeout(()=>$('shCopy').textContent='📋 Kopyala',1800)}catch(e){prompt('Bağlantı:',URL_)}};
 })();
 

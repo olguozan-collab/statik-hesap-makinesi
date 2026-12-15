@@ -1,6 +1,6 @@
-# Statik Hesap Makinesi – Uygulama (PWA) Kurulumu
+# CivilCalc – İnşaat Mühendisliği Hesap Makinesi (PWA) Kurulumu
 
-Bu klasör, hesap makinesinin Windows, Android, iPhone/iPad ve Mac'e **uygulama olarak kurulabilen** sürümüdür.
+Bu depo, CivilCalc hesap makinesinin Windows, Android, iPhone/iPad ve Mac'e **uygulama olarak kurulabilen** sürümüdür.
 İnternet olmadan da çalışır.
 
 ## Klasördeki dosyalar
