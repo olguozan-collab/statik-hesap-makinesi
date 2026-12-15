@@ -216,6 +216,16 @@ footer{border-top:0}
  #keysM button.eq{font-size:28px}
  #fxT{display:block}
 }
+/* telefonda yatay dikdörtgen tuşlar */
+@media(max-width:780px){
+ .card.sci .keys{flex:0 0 auto}
+ #keysM{grid-auto-rows:clamp(46px,13vw,62px)}
+ #keys{grid-auto-rows:clamp(40px,11vw,54px)}
+ .card.sci .disp{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+ .card.sci .disp .bar{margin-bottom:auto}
+ .card.sci .disp .res{font-size:54px;min-height:70px}
+ #keysM button.n{font-size:26px}
+}
 /* uygulama modu: çentik / güvenli alan ve dokunma */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent}
 .titlebar{padding-top:calc(10px + env(safe-area-inset-top))}
@@ -291,7 +301,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about"><b>Sürüm 1.2.8</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.2.9</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
