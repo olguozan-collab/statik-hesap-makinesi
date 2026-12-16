@@ -229,13 +229,13 @@ footer{border-top:0}
 /* bilimsel hesap makinesi dizilimi (telefon) */
 @media(max-width:780px){
  .card.sci:not(.fx) #keysM{display:flex;flex-direction:column;gap:6px}
- #keysM .kf{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(38px,10.6vw,48px);gap:4px}
- #keysM .kn{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(44px,12.4vw,58px);gap:4px}
+ #keysM .kf{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(41px,11.4vw,52px);gap:4px}
+ #keysM .kn{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(48px,13.4vw,62px);gap:4px}
  #keysM button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;padding:0}
  #keysM .s{font-size:9.5px;font-weight:700;color:var(--acc);min-height:10px;letter-spacing:.01em}
- #keysM .kf .m{font-size:15px}
- #keysM .kn .m{font-size:21px}
- #keysM .kn button.n .m{font-size:25px;font-weight:600}
+ #keysM .kf .m{font-size:16px}
+ #keysM .kn .m{font-size:22px}
+ #keysM .kn button.n .m{font-size:27px;font-weight:600}
  #keysM button.eq .m{font-size:26px}
  #keysM .kn button.x10 .m{font-size:19px}
  #keysM button.eq .s{color:var(--accink);opacity:.8}
@@ -248,7 +248,18 @@ footer{border-top:0}
  #keysM.sh .s{font-size:12px;color:var(--ink)}
  #keysM.sh button.shf .m{opacity:1}
  .card.sci .disp .res{font-size:46px;min-height:58px}
+ .card.sci .disp .bar{margin-bottom:0}
+ .card.sci .tape{flex:1 1 auto;max-height:none}
 }
+/* işlem şeridi: bu işleme ait önceki adımlar */
+.tape{display:flex;flex-direction:column;overflow-y:auto;min-height:0;max-height:140px;padding:6px 2px 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28px);mask-image:linear-gradient(to bottom,transparent 0,#000 28px)}
+.tape::-webkit-scrollbar{display:none}
+.tape>:first-child{margin-top:auto}
+.tape .tl{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;flex-wrap:wrap;text-align:right;padding:5px 6px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums}
+.tape .tl:hover,.tape .tl:active{background:var(--keyh)}
+.tape .te{color:var(--mut);font-size:15px;word-break:break-all}
+.tape .tr{color:var(--ink);font-size:18px;font-weight:600;white-space:nowrap}
+.tape .tn{color:var(--acc);font-size:11px;font-weight:700;margin-right:auto;align-self:center}
 /* ===== İnşaat: premium araç ekranı ===== */
 #eng.home .sub,#eng.home .pane,#eng.home #engBar{display:none!important}
 #eng:not(.home) #engHome{display:none}
@@ -371,7 +382,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
   <button data-t="eng" data-name="İnşaat"><span class="ic">🏗️</span>İnşaat</button>
  </div>
  <button type="button" class="dbtn" id="shareOpen2"><span class="ic" style="width:22px;text-align:center">📤</span>Uygulamayı paylaş</button>
- <div class="about"><b>Sürüm 1.3.2</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
+ <div class="about"><b>Sürüm 1.3.3</b><br>Hazırlayan: Y. İnşaat Mühendisi Olgu OZAN<br>olguozan@gmail.com</div>
 </aside>
 <main>
 
@@ -387,6 +398,7 @@ button,.keys button,.mem button{touch-action:manipulation;-webkit-user-select:no
      <select id="prec" style="width:auto;padding:1px 4px;font-size:12px;background:#ffffff1f;color:inherit;border:0">
        <option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option><option>10</option></select>
    </div>
+   <div class="tape" id="tape" aria-label="Bu işlemin adımları"></div>
    <div class="memv" id="memv"></div>
    <input id="expr" autocomplete="off" spellcheck="false" placeholder="Örn: 2×sin(30)+√(16)  veya  A=5">
    <div class="res" id="res">0</div>
@@ -1643,6 +1655,20 @@ $('mattab').innerHTML='<table><tr><th>Sınıf</th><th>fck</th><th>fcd</th><th>fc
  const qe=document.querySelector('.qsw button[data-q="eng"]');
  if(qe)qe.addEventListener('pointerdown',()=>{if(sec.classList.contains('on'))home()});
  home();
+})();
+
+/* ================= İŞLEM ŞERİDİ ================= */
+(function(){
+ const tape=$('tape');if(!tape)return;let T=[];
+ const num=v=>{const s=fmtAny(v);return typeof v==='number'&&v<0?'('+s+')':s};
+ const render=()=>{tape.innerHTML=T.map((t,i)=>`<div class="tl" data-i="${i}" title="Sonucu kullan"><span class="tn">${i+1}</span><span class="te">${t[0].replace(/</g,'&lt;')}</span><span class="tr">= ${t[1]}</span></div>`).join('');
+   tape.querySelectorAll('.tl').forEach(d=>d.onclick=()=>insertAtCursor(String(T[d.dataset.i][2])));tape.scrollTop=tape.scrollHeight};
+ const _calc=calc;
+ calc=function(){const before=scope.Ans,n=HIST.length;_calc();
+   if(HIST.length>n){const [e,r]=HIST[0];const shown=/Ans/.test(e)&&before!==undefined?e.replace(/Ans/g,num(before)):e;
+     T.push([shown,r,typeof scope.Ans==='number'?scope.Ans:r]);if(T.length>50)T.shift();render()}};
+ const _key=keyPress;
+ keyPress=function(k){if(k==='#ac'){T=[];render()}return _key(k)};
 })();
 
 /* ================= MOBİL TUŞ TAKIMI ================= */
